@@ -1,1 +1,1 @@
-Welcome to the blog wiki!
+[android cmd](https://github.com/tuhuolong/blog/wiki/android-cmd)
