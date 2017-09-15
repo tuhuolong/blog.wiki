@@ -57,10 +57,15 @@ composition                        (surfaceflinger)
 <br>
 <br>
 <br>
-[深入了解Android Graphics Pipeline](https://github.com/bboyfeiyu/android-tech-frontier/tree/master/androidweekly/%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Android%20Graphics%20Pipeline-part-1 "深入了解Android Graphics Pipeline")
+
+[深入了解Android Graphics Pipeline](https://github.com/bboyfeiyu/android-tech-frontier/tree/master/androidweekly/%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Android%20Graphics%20Pipeline-part-1)
+
 <br>
+
 [Let's talk about eglMakeCurrent, eglSwapBuffers, glFlush, glFinish](https://katatunix.wordpress.com/2014/09/17/lets-talk-about-eglmakecurrent-eglswapbuffers-glflush-glfinish/)
+
 <br>
+
 [OpenGL Synchronization](https://www.opengl.org/wiki/Synchronization)
 <br>
 <br>
