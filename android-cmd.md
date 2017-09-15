@@ -101,6 +101,11 @@ miui:*#*#284#*#*     (bugreport->dumpstate->dumpsys)
 
 ```
 crt+key转keystore
-openssl pkcs12 -export -in tuhuolong.crt -inkey tuhuolong_key.txt -out tuhuolong.p12
+openssl pkcs12 -export -in tuhuolong.crt -inkey tuhuolong_key.txt -out tuhuolong.p12 -name "tuhuolong_key"
 keytool -importkeystore -srckeystore tuhuolong.p12 -srcstoretype PKCS12 -destkeystore tuhuolong.jks -deststoretype JKS
+```
+
+```
+改密码
+keytool -keypasswd  -alias tuhuolong_key -keystore tuhuolong.jks
 ```
