@@ -95,6 +95,12 @@ https://github.com/settings/tokens
 ```
 
 ```
+add Credential
+使用Username with password类型
+填入github帐号和密码
+```
+
+```
 github添加服务器的公钥
 
 (jenkins-server)ssh-keygen
