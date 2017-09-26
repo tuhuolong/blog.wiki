@@ -111,15 +111,15 @@ github添加服务器的公钥
 ```
 
 修改jenkins的运行权限
-```gpasswd -a root jenkins```
 ```
-/etc/default/jenkins
+gpasswd -a root jenkins
 
+/etc/default/jenkins
 JENKINS_USER=root  
 JENKINS_GROUP=root
-```
 
-```sudo service jenkins restart```
+sudo service jenkins restart
+```
 
 <br>
 
