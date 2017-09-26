@@ -3,3 +3,5 @@
 [charles调试https](https://github.com/tuhuolong/blog/wiki/charles%E8%B0%83%E8%AF%95https)
 
 [android 渲染流程](https://github.com/tuhuolong/blog/wiki/android-%E6%B8%B2%E6%9F%93%E6%B5%81%E7%A8%8B)
+
+[jenkins的搭建和配置](https://github.com/tuhuolong/blog/wiki/jenkins%E7%9A%84%E6%90%AD%E5%BB%BA%E5%92%8C%E9%85%8D%E7%BD%AE)
