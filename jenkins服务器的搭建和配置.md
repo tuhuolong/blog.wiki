@@ -109,3 +109,28 @@ github添加服务器的公钥
 
 测试: ssh -T git@github.com
 ```
+
+修改jenkins的运行权限
+```gpasswd -a root jenkins```
+```
+/etc/default/jenkins
+
+JENKINS_USER=root  
+JENKINS_GROUP=root
+```
+
+```sudo service jenkins restart```
+
+<br>
+
+android sdk
+
+```curl -O https://dl.google.com/android/repository/sdk-tools-linux-3859397.zip```
+
+```unzip sdk-tools-linux-3859397.zip -d ~/workspace/```
+
+gradle
+
+```curl -O https://downloads.gradle.org/distributions/gradle-4.2-bin.zip```
+
+```unzip gradle-4.2-bin.zip -d ~/workspace/```
