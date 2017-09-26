@@ -94,4 +94,12 @@ https://github.com/settings/tokens
 点击TestConnection, 提示Credentials verified for user UUserName, rate limit: xxx, 则设置成功
 ```
 
+```
+github添加服务器的公钥
 
+(jenkins-server)ssh-keygen
+(jenkins-server)cat ~/.ssh/id_rsa.pub
+(github)Settings->SSH and GPG keys->New SSH key
+
+测试: ssh -T git@github.com
+```
