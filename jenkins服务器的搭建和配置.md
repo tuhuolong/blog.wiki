@@ -19,6 +19,7 @@
 ```sudo apt-get install oracle-java8-installer```
 
 <br>
+
 启动
 
 ```sudo /etc/init.d/jenkins start```
@@ -42,14 +43,12 @@
 ```
 /etc/nginx/sites-available/jenkins文件
 
-upstream app_server {
-    server 127.0.0.1:8080 fail_timeout=0;
-}
-
 server {
     listen 80;
     listen [::]:80 default ipv6only=on;
-    server_name xxx.xxx.xxx.xxx;
+    server_name 116.62.163.50;
+
+    root /home/;
 
     location / {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -57,11 +56,16 @@ server {
         proxy_redirect off;
 
         if (!-f $request_filename) {
-            proxy_pass http://app_server;
+            proxy_pass http://localhost:8080;
             break;
         }
     }
+
+    location /jenkins-result {
+        autoindex on;
+    }
 }
+
 ```
 
 ```sudo ln -s /etc/nginx/sites-available/jenkins /etc/nginx/sites-enabled/```
@@ -101,6 +105,19 @@ add Credential
 ```
 
 ```
+配置jenkins自己的邮件地址
+
+"Manage Jenkins" -> "Configure System" -> "Extended E-mail Notification"
+
+SMTP server 
+高级-> Use SMTP Authentication-> User Name 
+                                Password
+                                Use SSL
+                                SMTP port
+
+```
+
+```
 github添加服务器的公钥
 
 (jenkins-server)ssh-keygen
@@ -111,14 +128,26 @@ github添加服务器的公钥
 ```
 
 修改jenkins的运行权限
-```
-gpasswd -a root jenkins
 
+```gpasswd -a root jenkins```
+
+```
 /etc/default/jenkins
+
 JENKINS_USER=root  
 JENKINS_GROUP=root
+```
+```sudo service jenkins restart```
 
-sudo service jenkins restart
+<br>
+
+```
+export GRADLE_HOME=xxx/gradle-4.2/bin
+export ANDROID_HOME=xxx/android-sdk
+
+$GRADLE_HOME/gradle clean 
+
+$GRADLE_HOME/gradle :app:assemble${CHANNEL} -PWORKSPACE=${WORKSPACE} -PJOB_NAME=${JOB_NAME} -PBUILD_NUMBER=${BUILD_NUMBER} -PRESULT_LOCAL_DIR="xxx" -PBRANCH=${BRANCH} -PRESULT_URL="xxx"
 ```
 
 <br>
@@ -129,8 +158,16 @@ android sdk
 
 ```unzip sdk-tools-linux-3859397.zip -d ~/workspace/```
 
+```ANDROID_HOME/bin/sdkmanager --list```
+
+```ANDROID_HOME/bin/sdkmanager  --sdk_root=ANDROID_HOME "build-tools;26.0.1" "platform-tools" "tools" "platforms;android-24" "ndk-bundle" "extras;android;m2repository" "extras;google;m2repository"```
+
+```ANDROID_HOME/bin/sdkmanager --licenses```
+
 gradle
 
 ```curl -O https://downloads.gradle.org/distributions/gradle-4.2-bin.zip```
 
 ```unzip gradle-4.2-bin.zip -d ~/workspace/```
+
+
