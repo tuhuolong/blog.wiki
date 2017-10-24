@@ -7,3 +7,5 @@
 [jenkins服务器的搭建和配置](https://github.com/tuhuolong/blog/wiki/jenkins%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84%E6%90%AD%E5%BB%BA%E5%92%8C%E9%85%8D%E7%BD%AE)
 
 [Https原理](https://github.com/tuhuolong/blog/wiki/Https%E5%8E%9F%E7%90%86)
+
+[证书相关](https://github.com/tuhuolong/blog/wiki/%E8%AF%81%E4%B9%A6%E7%9B%B8%E5%85%B3)
